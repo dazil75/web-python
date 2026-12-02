@@ -1,9 +1,0 @@
-@app.route('/uploads/<filename>')
-    def uploaded(filename):
-        return send_from_directory(uploads, filename, mimetype='image/jpeg')
-
-    @app.errorhandler(404)
-    @app.errorhandler(400)
-    @app.errorhandler(413)
-    def error_page(error):
-        return render_template('error.html', error=error), error.code
